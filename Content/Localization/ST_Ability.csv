@@ -1,5 +1,8 @@
 Key,SourceString,Comment
 
+Status.Stun.Name,"Stun",
+Status.Stun.Desc,"Prevented from moving and attacking for a short time",
+
 Ability.Monster.Melee.Attack.Name,"Attack",
 Ability.Monster.Melee.Attack.Desc,"Basic Attack",
 
@@ -37,4 +40,12 @@ Ability.Cleric.Heal.Desc,"Heals target friendly unit for 6x magic damage",
 
 Ability.Rogue.Attack.Name,"Attack",
 Ability.Rogue.Attack.Desc,"Attacks with a melee strike, dealing 1x melee damage",
+Ability.Rogue.Poisoning.Name,"Poisoning",
+Ability.Rogue.Poisoning.Desc,"Applies special rogue poison that deals 5 damage per second for 50 seconds to the target.",
+Ability.Rogue.InsidiousBlow.Name,"Insidious Blow",
+Ability.Rogue.InsidiousBlow.Desc,"Inflicts large damage (Melee Attack x 3.0)",
+Ability.Rogue.SolarPlexusKick.Name,"Solar Plexus Kick",
+Ability.Rogue.SolarPlexusKick.Desc,"nflicts small damage (Melee Attack x 1.5) and decreases attack ability of target",
+Ability.Rogue.Stun.Name,"Stun",
+Ability.Rogue.Stun.Desc,"Inflicts small damage (Melee Attack x 1.5) and prevents the target from moving and attacking for a short time",
  
