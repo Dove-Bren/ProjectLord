@@ -528,6 +528,15 @@ void ABuilding::OnRep_BuildingGold()
     {
         GoldVM->SetGold(BuildingGold);
     }
+    OnBuildingGoldChanged.Broadcast(BuildingGold);
+
+    if (auto State = GetWorld()->GetGameState<ALordGameState>())
+    {
+        if (AGameTeamState* TeamState = State->GetTeam(GetTeam()))
+        {
+            TeamState->NotifyBuildingGoldChanged(this);
+        }
+    }
 }
 
 void ABuilding::OnRep_BuildingLevel()

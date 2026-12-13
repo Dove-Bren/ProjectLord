@@ -40,6 +40,7 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FOnBuildingAvailableLevelChanged, int);
 DECLARE_MULTICAST_DELEGATE_OneParam(FOnBuildingNeedsRepairsChanged, bool);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FOnBuildingHealthChanged, int /*Health*/, int /*MaxHealth*/);
 DECLARE_MULTICAST_DELEGATE(FOnBuildingSpellsChanged);
+DECLARE_MULTICAST_DELEGATE_OneParam(FOnBuildingGoldChanged, int);
 
 UCLASS(Blueprintable)
 class PROJECTLORD_API ABuilding : public APawn, public IGameplayTagAssetInterface
@@ -57,6 +58,7 @@ public:
     FOnBuildingNeedsRepairsChanged OnBuildingNeedsRepairsChanged;
     FOnBuildingHealthChanged OnBuildingHealthChanged;
     FOnBuildingSpellsChanged OnBuildingSpellsChanged;
+    FOnBuildingGoldChanged OnBuildingGoldChanged;
 
     UFUNCTION(BlueprintPure)
     ABuildingController* GetBuildingController() const;

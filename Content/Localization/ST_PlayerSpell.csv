@@ -6,5 +6,8 @@ Spell.Heal.Desc,"Restores 300 health to a friendly target",
 Spell.EagleEye.Name,"Eagle's Eye",
 Spell.EagleEye.Desc,"Temporarily increases the range of view of Rangers",
 
+Spell.Extortion.Name,"Extortion",
+Spell.Extortion.Desc,"Collect all uncollected taxable gold, but the guild keeps a cut",
+
 
  

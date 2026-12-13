@@ -38,6 +38,9 @@ public:
     TArray<UVMPlayerSpell*> GetTeamSpells() const { return TeamSpellVMs; }
     void UpdateTeamSpells(TArray<UVMPlayerSpell*> InVMs) { UE_MVVM_SET_PROPERTY_VALUE(TeamSpellVMs, InVMs); }
 
+    int GetTaxableBuildingGold() const { return TaxableBuildingGold; }
+    void SetTaxableBuildingGold(int InGold) { UE_MVVM_SET_PROPERTY_VALUE(TaxableBuildingGold, InGold); }
+
     UFUNCTION(BlueprintCallable)
     void SelectCastle();
 
@@ -59,4 +62,7 @@ protected:
 
     UPROPERTY()
     TWeakObjectPtr<class AGameTeamState> ParentState;
+
+    UPROPERTY(FieldNotify, BlueprintReadOnly, Getter = GetTaxableBuildingGold, Category = "TeamState")
+    int TaxableBuildingGold;
 };

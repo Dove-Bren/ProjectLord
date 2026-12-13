@@ -326,6 +326,39 @@ void AGameTeamState::NotifyTaxWorkerAbandoned(AUnit* Worker, ABuilding* Building
     }
 }
 
+int AGameTeamState::GetTotalTaxableBuildingGold() const
+{
+    int Sum = 0;
+
+    for (auto Building : TeamBuildings)
+    {
+        if (Building && Building->WantsTaxCollection())
+        {
+            Sum += Building->GetBuildingGold();
+        }
+    }
+
+    return Sum;
+}
+
+int AGameTeamState::CollectTotalTaxableBuildingGold()
+{
+    int Sum = 0;
+
+    if (ensure(HasAuthority()))
+    {
+        for (auto Building : TeamBuildings)
+        {
+            if (Building && Building->WantsTaxCollection())
+            {
+                Sum += Building->Server_CollectBuildingGold();
+            }
+        }
+    }
+
+    return Sum;
+}
+
 void AGameTeamState::OnUnitFinalDeath(AUnit* Unit)
 {
     RemoveUnit(Unit);
@@ -375,6 +408,11 @@ TSet<UPlayerSpell*> AGameTeamState::DiscoverSpellsFromBuildings() const
         Spells.Append(Building->GetBuildingPlayerSpells());
     }
     return Spells;
+}
+
+void AGameTeamState::NotifyBuildingGoldChanged(ABuilding* Building)
+{
+    OnTeamTaxableGoldChanged.Broadcast(GetTotalTaxableBuildingGold());
 }
 
 void AGameTeamState::OnRep_Team()

@@ -71,7 +71,7 @@ void UVMGameTeamState::Setup(AGameTeamState* State)
 	State->OnTeamGoldChanged.AddWeakLambda(this, UpdateSpellPricing);
 	UpdateSpellPricing(State->GetGold());
 
-	auto UpdateSpells = [this, UpdateSpellPricing]()
+	auto UpdateSpells = [this]()
 		{
 			TArray<UVMPlayerSpell*> VMs;
 			if (auto TeamState = ParentState.Pin())
@@ -88,6 +88,9 @@ void UVMGameTeamState::Setup(AGameTeamState* State)
 		};
 	State->OnTeamSpellsChanged.AddWeakLambda(this, UpdateSpells);
 	UpdateSpells();
+
+	State->OnTeamTaxableGoldChanged.AddUObject(this, &ThisClass::SetTaxableBuildingGold);
+	SetTaxableBuildingGold(State->GetTotalTaxableBuildingGold());
 }
 
 void UVMGameTeamState::SelectCastle()

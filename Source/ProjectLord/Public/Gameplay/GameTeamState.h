@@ -47,6 +47,7 @@ public:
     FOnTeamFlagsChanged OnTeamFlagsChanged;
     FOnTeamBuildingsChanged OnTeamBuildingsChanged;
     FOnTeamSpellsChanged OnTeamSpellsChanged;
+    FOnTeamGoldChanged OnTeamTaxableGoldChanged;
 
     virtual void BeginPlay() override;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
@@ -170,6 +171,15 @@ public:
 
     UFUNCTION(BlueprintCallable, Category = "Team")
     void NotifyTaxWorkerAbandoned(AUnit* Worker, ABuilding* BuildingOptional);
+
+    UFUNCTION(BlueprintPure, Category = "Team")
+    int GetTotalTaxableBuildingGold() const;
+
+    UFUNCTION(BlueprintCallable, Category = "Team")
+    int CollectTotalTaxableBuildingGold();
+
+    UFUNCTION(BlueprintCallable, Category = "Team")
+    void NotifyBuildingGoldChanged(ABuilding* Building);
 
     // Spells we have based on town
     UFUNCTION(BlueprintPure, Category = "Team")
