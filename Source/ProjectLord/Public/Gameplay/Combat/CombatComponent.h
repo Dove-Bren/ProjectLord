@@ -13,6 +13,7 @@
 
 class UCombatAttributeSet;
 class UVisibleGameplayEffect;
+class UHitReactiveGameplayEffect;
 class ULordAbilitySystemComponent;
 
 struct FGameplayAbilitySpec;
@@ -243,6 +244,7 @@ public:
     // Can't be ufuncs because we have const pointers :(
     TArray<const UGameplayEffect*> GetActiveEffects() const;
     TArray<const UVisibleGameplayEffect*> GetActiveVisibleEffects() const;
+    TArray<const UHitReactiveGameplayEffect*> GetActiveReactiveEffects() const;
 
     void AddExtraRevengeTarget(UCombatComponent* RevengeTarget) { AddRevengeTarget(RevengeTarget); }
 
@@ -315,6 +317,12 @@ private:
 
     UFUNCTION()
     void OnASCAbilitiesChanged();
+
+    UFUNCTION()
+    void NotifyHitReactiveEffects_Outgoing(AActor* TargetActor, UCombatComponent* TargetCombatComponent);
+
+    UFUNCTION()
+    void NotifyHitReactiveEffects_Incoming(AActor* AttackingActor, UCombatComponent* AttackingCombatComponent);
 
 public:
 

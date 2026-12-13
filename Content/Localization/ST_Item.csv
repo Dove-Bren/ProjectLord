@@ -68,4 +68,8 @@ ItemDef.ARM_Magic_Tier4.Desc,"Improves protection against all types of attacks",
 
 ItemDef.EFF_WeaponEnchantment.Name,"Weapon Enchantment",
 ItemDef.EFF_WeaponEnchantment.Desc,"Wizards Guild will enchant a weapon for a fee. Enchanted weapons improve attacks of all types",
+ItemDef.EFF_PoisonOil.Name,"Poison Oil",
+ItemDef.EFF_PoisonOil.Desc,"Deadly poison coats the hero's weapon and attacks, dealing 1 damage a second for 20 seconds",
+ItemDef.EFF_PoisonOil_Poison.Name,"Poison Oil (Applied)",
+ItemDef.EFF_PoisonOil_Poison.Desc,"Deals 1 damage a second",
 

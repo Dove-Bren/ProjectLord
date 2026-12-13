@@ -15,6 +15,7 @@
 #include "Gameplay/Buildings/Building.h"
 #include "Gameplay/Combat/GameplayEffect/InvulnerabilityGameplayEffect.h"
 #include "Gameplay/Combat/GameplayEffect/LevelBasedThreatGameplayEffect.h"
+#include "Gameplay/Combat/GameplayEffect/HitReactiveGameplayEffect.h"
 #include "Gameplay/Combat/GameplayEffect/VisibleGameplayEffect.h"
 #include "Gameplay/Units/Unit.h"
 
@@ -47,6 +48,9 @@ void UCombatComponent::BeginPlay()
             {
                 AbilitySystemComponent->GiveAbility(FGameplayAbilitySpec(Ability, 1, INDEX_NONE, this));
             }
+
+            OnAttackLand.AddDynamic(this, &ThisClass::NotifyHitReactiveEffects_Outgoing);
+            OnAttackReceived.AddDynamic(this, &ThisClass::NotifyHitReactiveEffects_Incoming);
         }
         OnAbilitiesChange.Broadcast(this);
         AbilitySystemComponent->OnAbilitiesChanged.AddDynamic(this, &ThisClass::OnASCAbilitiesChanged);
@@ -961,7 +965,7 @@ TArray<const UVisibleGameplayEffect*> UCombatComponent::GetActiveVisibleEffects(
 {
     TArray<const UVisibleGameplayEffect*> VisibleEffects;
     auto Effects = GetActiveEffects();
-    VisibleEffects.Reserve(VisibleEffects.Num());
+    VisibleEffects.Reserve(Effects.Num());
     for (auto Effect : Effects)
     {
         if (auto VisibleEffect = Cast<UVisibleGameplayEffect>(Effect))
@@ -971,6 +975,22 @@ TArray<const UVisibleGameplayEffect*> UCombatComponent::GetActiveVisibleEffects(
     }
 
     return VisibleEffects;
+}
+
+TArray<const UHitReactiveGameplayEffect*> UCombatComponent::GetActiveReactiveEffects() const
+{
+    TArray<const UHitReactiveGameplayEffect*> ReactiveEffects;
+    auto Effects = GetActiveEffects();
+    ReactiveEffects.Reserve(Effects.Num());
+    for (auto Effect : Effects)
+    {
+        if (auto ReactiveEffect = Cast<UHitReactiveGameplayEffect>(Effect))
+        {
+            ReactiveEffects.Add(ReactiveEffect);
+        }
+    }
+
+    return ReactiveEffects;
 }
 
 void UCombatComponent::HandleLevelChange(int NewLevel)
@@ -995,6 +1015,22 @@ void UCombatComponent::OnRep_TargetComponent()
 void UCombatComponent::OnASCAbilitiesChanged()
 {
     OnAbilitiesChange.Broadcast(this);
+}
+
+void UCombatComponent::NotifyHitReactiveEffects_Outgoing(AActor* TargetActor, UCombatComponent* TargetCombatComponent)
+{
+    for (const auto Effect : GetActiveReactiveEffects())
+    {
+        Effect->NotifyHitOutgoing(GetOwner(), this, TargetActor, TargetCombatComponent);
+    }
+}
+
+void UCombatComponent::NotifyHitReactiveEffects_Incoming(AActor* AttackingActor, UCombatComponent* AttackingCombatComponent)
+{
+    for (const auto Effect : GetActiveReactiveEffects())
+    {
+        Effect->NotifyHitIncoming(GetOwner(), this, AttackingActor, AttackingCombatComponent);
+    }
 }
 
 /*static*/ UCombatComponent* UCombatComponent::GetComponentForActor(AActor* Actor)
